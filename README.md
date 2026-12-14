@@ -9,7 +9,7 @@
 
 A small command-line tool for the **F-16 FMS cockpit simulator**. It diagnoses the cockpit's IO chassis / power-supply line and resets the **TDK-Lambda power supplies** connected to a **UEI PowerDNA chassis**. It also greatly shortens the preparation time of the simulator's initial "federation" creation.
 
-![PSC showing channels 0, 2 and 5 switched on](docs/images/psc-open-channels.png)
+![PSC showing channels 0, 2 and 5 switched on](docs/images/psc-en-open-channels.png)
 
 > **About the screenshots.** They are real output of `psc_en.c` (the English-text version of `psc.c`), built against a stand-in for the UEI SDK, with no hardware connected. They show the terminal interface only. On a real chassis the same screen is driven by the actual PSU responses.
 
@@ -44,7 +44,7 @@ Notes:
 - Run it as `./psc_en` (or `./psc`) from the folder you built it in.
 - Two versions of the same program are included: **`psc_en.c`** has English on-screen messages and help, **`psc.c`** is the original with Turkish text. The logic is the same.
 
-![The built-in help screen](docs/images/psc-help.png)
+![The built-in help screen](docs/images/psc-en-help.png)
 
 ## Requirements
 
