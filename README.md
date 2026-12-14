@@ -11,7 +11,7 @@ A small command-line tool for the **F-16 FMS cockpit simulator**. It diagnoses t
 
 ![PSC showing channels 0, 2 and 5 switched on](docs/images/psc-open-channels.png)
 
-> **About the screenshots.** They are real output of this program's `psc.c`, built against a stand-in for the UEI SDK, with no hardware connected. They show the terminal interface only. On a real chassis the same screen is driven by the actual PSU responses.
+> **About the screenshots.** They are real output of `psc_en.c` (the English-text version of `psc.c`), built against a stand-in for the UEI SDK, with no hardware connected. They show the terminal interface only. On a real chassis the same screen is driven by the actual PSU responses.
 
 ## How it works
 
@@ -23,11 +23,11 @@ A small command-line tool for the **F-16 FMS cockpit simulator**. It diagnoses t
 ## Usage
 
 ```text
-./psc /o 0 2 5      # switch outputs ON for channels 0, 2 and 5
-./psc /c 0 2 5      # switch outputs OFF for channels 0, 2 and 5
-./psc /r 1 3        # reset channels 1 and 3 (output on, then off)
-./psc /a            # all channels: output on, then off
-./psc /h            # help
+./psc_en /o 0 2 5   # switch outputs ON for channels 0, 2 and 5
+./psc_en /c 0 2 5   # switch outputs OFF for channels 0, 2 and 5
+./psc_en /r 1 3     # reset channels 1 and 3 (output on, then off)
+./psc_en /a         # all channels: output on, then off
+./psc_en /h         # help
 ```
 
 | Option | Meaning |
@@ -41,8 +41,8 @@ A small command-line tool for the **F-16 FMS cockpit simulator**. It diagnoses t
 Notes:
 
 - Channel numbers start at **0** and are separated by **spaces**.
-- Run it as `./psc` from the folder you built it in.
-- The on-screen messages and the built-in help are currently in Turkish.
+- Run it as `./psc_en` (or `./psc`) from the folder you built it in.
+- Two versions of the same program are included: **`psc_en.c`** has English on-screen messages and help, **`psc.c`** is the original with Turkish text. The logic is the same.
 
 ![The built-in help screen](docs/images/psc-help.png)
 
@@ -55,14 +55,15 @@ Notes:
 ## Build
 
 ```text
-gcc psc.c -o psc   # add the include and library flags from the UEI PowerDNA SDK
+gcc psc_en.c -o psc_en   # English text; use psc.c for the Turkish version. Add the include and library flags from the UEI PowerDNA SDK
 ```
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `psc.c` | The tool: argument parsing, chassis connection, PSU commands, terminal UI |
+| `psc_en.c` | The tool with English on-screen text: argument parsing, chassis connection, PSU commands, terminal UI |
+| `psc.c` | The original version with Turkish on-screen text |
 | `PDNA.h` | Includes the UEI PowerDNA SDK headers |
 | `docs/images/` | Screenshots used in this README |
 
